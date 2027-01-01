@@ -43,7 +43,7 @@ const plain = html => html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, "").replac
 /* ---------- microCMS ---------- */
 async function fetchNews() {
   const id = (process.env.MICROCMS_SERVICE_ID || "").trim(), key = (process.env.MICROCMS_API_KEY || "").trim();
-  if (!id || !key) throw new Error("microCMSの接続情報がありません。GitHubの Settings → Secrets and variables → Actions で、Variables の MICROCMS_SERVICE_ID と Secrets の MICROCMS_API_KEY を確認してください。");
+  if (!id || !key) throw new Error("microCMSの接続情報がありません。GitHubの Settings → Secrets and variables → Actions で、Secrets の MICROCMS_API_KEY を確認してください。");
   if (!/^[a-z0-9-]+$/i.test(id)) throw new Error("MICROCMS_SERVICE_ID には、https://〇〇.microcms.io の〇〇の部分だけを入れてください。");
   const all = [], limit = 100;
   for (let offset = 0; ; offset += limit) {

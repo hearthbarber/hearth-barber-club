@@ -26,7 +26,7 @@ jobs:
         run: node tools/news/build.mjs --sample
       - name: microCMSとの接続確認（設定済みの場合）
         env:
-          MICROCMS_SERVICE_ID: ${{ vars.MICROCMS_SERVICE_ID }}
+          MICROCMS_SERVICE_ID: hearthbarberclub
           MICROCMS_API_KEY: ${{ secrets.MICROCMS_API_KEY }}
         run: |
           if [ -z "$MICROCMS_SERVICE_ID" ] || [ -z "$MICROCMS_API_KEY" ]; then
@@ -56,7 +56,7 @@ jobs:
       # ここで失敗した場合は公開処理に進まず、今のサイトがそのまま残る
       - name: お知らせを取得して書き出し
         env:
-          MICROCMS_SERVICE_ID: ${{ vars.MICROCMS_SERVICE_ID }}
+          MICROCMS_SERVICE_ID: hearthbarberclub
           MICROCMS_API_KEY: ${{ secrets.MICROCMS_API_KEY }}
         run: node tools/news/build.mjs
       - uses: actions/configure-pages@v6
