@@ -1,0 +1,67 @@
+name: サイト公開（お知らせ自動反映）
+
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [microcms-news] # microCMSのWebhook「トリガーイベント名」と同じにする
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node --test tools/news/build.test.mjs
+      - name: 見本の記事で書き出し
+        run: node tools/news/build.mjs --sample
+      - name: microCMSとの接続確認（設定済みの場合）
+        env:
+          MICROCMS_SERVICE_ID: hearthbarberclub
+          MICROCMS_API_KEY: ${{ secrets.MICROCMS_API_KEY }}
+        run: |
+          if [ -z "$MICROCMS_SERVICE_ID" ] || [ -z "$MICROCMS_API_KEY" ]; then
+            echo "::notice::microCMSの接続情報が未設定のため、接続確認は省略しました。"
+          else
+            node tools/news/build.mjs
+          fi
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # ここで失敗した場合は公開処理に進まず、今のサイトがそのまま残る
+      - name: お知らせを取得して書き出し
+        env:
+          MICROCMS_SERVICE_ID: hearthbarberclub
+          MICROCMS_API_KEY: ${{ secrets.MICROCMS_API_KEY }}
+        run: node tools/news/build.mjs
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5

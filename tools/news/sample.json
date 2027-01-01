@@ -1,0 +1,9 @@
+{
+  "contents": [
+    { "id": "sample-4", "publishedAt": "2026-11-20T03:00:00.000Z", "title": "【見本】4件目の記事は一覧ページにだけ表示されます", "category": ["INFORMATION"], "body": "<p>見本の記事です。</p>" },
+    { "id": "sample-2", "publishedAt": "2026-12-15T15:30:00.000Z", "title": "【見本】写真なし・改行だけの本文の記事", "category": { "id": "menu", "name": "MENU" }, "body": "写真を設定していない記事の見本です。\n改行もそのまま反映されます。\n\n空行を入れると段落が分かれます。" },
+    { "id": "sample-1", "publishedAt": "2026-12-25T03:00:00.000Z", "title": "【見本】写真つきの記事。タイトルが長い場合も、スマートフォンで読みやすく折り返します", "category": ["NEWS"], "image": { "url": "https://hearthbarber.github.io/hearth-barber-club/space-01.jpg" }, "body": "<p>写真つきの記事の見本です。本文はmicroCMSのリッチエディタで書いた内容がそのまま入ります。</p><h2>見出しの見本</h2><p>文章の途中に<a href=\"https://hearthbarber.github.io/hearth-barber-club/\">リンク</a>や<strong>太字</strong>も使えます。</p><ul><li>箇条書き 1</li><li>箇条書き 2</li></ul>" },
+    { "id": "sample-3", "publishedAt": "2026-12-01T03:00:00.000Z", "title": "【見本】短いお知らせ", "category": "INFORMATION", "image": null, "body": "<p>見本の記事です。</p>" },
+    { "id": "sample-draft", "title": "【見本】この下書きは表示されてはいけません", "body": "<p>下書き</p>" }
+  ]
+}
